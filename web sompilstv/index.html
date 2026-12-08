@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="sompilstvlogo.png">
+<link rel="apple-touch-icon" href="sompilstvlogo.png">
+<title>SOMPILS TV — Kodename BUSSID & TRUCKSID</title>
+<style>
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+    padding: 2px;
+    flex-shrink: 0;
+	}
+	.search-wrap {
+    padding: 12px 0;
+    background: #0b0e13ed;
+    border-top: 1px solid var(--line);
+}
+
+.search-box {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #141a23;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-box:focus {
+    border-color: var(--accent);
+}
+
+.search-box::placeholder {
+    color: #a8b3c2;
+}
+:root{--bg:#0b0e13;--panel:#141a23;--text:#f4f7fb;--muted:#a8b3c2;--accent:#f4b942;--line:#293342}
+*{box-sizing:border-box}body{margin:0;background-color:var(--bg);background-image:var(--site-bg,radial-gradient(ellipse at 80% 10%,#65471333,transparent 45%));background-size:cover;background-position:center;background-attachment:fixed;color:var(--text);font:16px/1.55 system-ui,Segoe UI,Arial,sans-serif}body:before{content:"";position:fixed;inset:0;background:#080b10b8;z-index:-1}a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:#0b0e13ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;letter-spacing:1px;font-size:22px}.brand span{color:var(--accent)}nav{display:flex;gap:20px;color:var(--muted);font-size:14px}.hero{padding:72px 0 55px;background:linear-gradient(110deg,#111a26df,#0b0e13a8)}.kicker{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(38px,7vw,66px);line-height:1.04;margin:12px 0 18px;max-width:760px}.hero p{max-width:620px;color:var(--muted);font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:10px;font-weight:800;border:1px solid var(--line);background:#1b2430;cursor:pointer}.btn.primary{background:var(--accent);color:#17130a;border-color:var(--accent)}section{padding:42px 0}.section-head{margin-bottom:22px}h2{font-size:27px;margin:0}.muted{color:var(--muted)}.search-wrap{margin:18px 0 16px;position:relative}.search-wrap input{width:100%;padding:15px 18px 15px 48px;border-radius:12px;border:1px solid var(--line);background:#141a23ed;color:var(--text);font:inherit;outline:none}.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #f4b94222}.search-icon{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:20px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.filter{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 13px;border-radius:99px;cursor:pointer}.filter.active{background:var(--accent);color:#17130a;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#141a23ed;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#6d5a32}.thumb{height:180px;background:linear-gradient(135deg,#263445,#111820);display:grid;place-items:center;color:#d5b56d;font-size:42px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.cardbody{padding:17px}.tag{font-size:11px;color:var(--accent);font-weight:900;letter-spacing:1px}.card h3{margin:7px 0}.card p{margin:0 0 14px;color:var(--muted);font-size:14px}.read{font-weight:800;color:var(--accent);font-size:14px}.empty{padding:35px;text-align:center;background:var(--panel);border:1px dashed var(--line);border-radius:14px}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid{grid-template-columns:1fr}.nav{height:auto;padding:15px 0;align-items:flex-start;flex-direction:column}nav{flex-wrap:wrap}.hero{padding:50px 0 40px}}
+
+/* RESPONSIVE HEADER - TETAP RATA KIRI */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.wrap {
+    width: calc(100% - 24px);
+    max-width: 1150px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.main-header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: #0b0e13;
+}
+/* Logo dan nama channel */
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Menu tetap rata kiri */
+
+.main-menu {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    width: 100%;
+}
+
+.main-menu a {
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+/* Tablet dan HP */
+
+@media (max-width: 600px) {
+    .wrap {
+        width: calc(100% - 24px);
+    }
+
+    .nav {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .brand {
+        justify-content: flex-start;
+        width: auto;
+        font-size: 19px;
+    }
+
+    .brand-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .main-menu {
+        justify-content: flex-start;
+        gap: 10px 16px;
+    }
+
+    .main-menu a {
+        font-size: 12px;
+    }
+
+    .search-box {
+        width: 100%;
+        font-size: 14px;
+    }
+	.floating-search {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: min(300px, calc(100vw - 36px));
+  background: var(--panel, #141a23);
+  border: 1px solid var(--line, #293342);
+  border-radius: 12px;
+  padding: 6px 8px 6px 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.floating-search input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: var(--text, #f4f7fb);
+  padding: 4px 2px;
+  font: inherit;
+  outline: none;
+}
+
+.floating-search button {
+  background: var(--accent, #f4b942);
+  color: #17130a;
+  border: 0;
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+}
+</style></head><body>
+<div class="floating-search" role="search">
+  <input id="searchInput" type="search" placeholder="Cari Kodename..." aria-label="Cari Kodename">
+  <button id="clearSearch" type="button" aria-label="Hapus pencarian" title="Hapus">×</button>
+</div>
+<header class="main-header">
+    <div class="wrap nav">
+
+        <a class="brand" href="admin.html">
+            <img src="sompilstvlogo.png"
+                 class="brand-logo"
+                 alt="Logo SOMPILS TV">
+
+            <span>SOMPILS <span>TV</span></span>
+        </a>
+        <nav class="main-menu">
+        </nav>
+</header>
+
+<main><div class="hero"><div class="wrap">
+<h2 class="kicker">Kami menerima </h2>
+<div class="kicker">Request Kodename, rombak trafik, rombak bus, rombak sound, dll. </div>
+<p>Website ini adalah beberapa kumpulan kodename yang saya riliskan melalui youtube. 
+Temukan koleksi kodename yang anda cari dan ikuti sosial media kami sebagai dukungan 
+anda agar kami semangat dalam membuat kodename free lainnya. Jika anda kebingungan 
+cara pasang dan mencari password anda bisa klik video riview di setiap halaman detail kodenamenya</p>
+<div class="actions">
+<a class="btn primary" href="#koleksi">Jelajahi Konten</a>
+<a class="btn" id="ttBtn" href="https://www.tiktok.com/@sompilstv" target="_blank" rel="noopener" style="background-color: #00008B; color: #ffffff;">♪ TikTok</a>
+<a class="btn" id="ytBtn" href="https://www.youtube.com/@SompilsTV" target="_blank" rel="noopener" style="background-color: #ff0000; color: #ffffff;">▶ Subscribe</a>
+<a class="btn" href="" style="background-color: #25D366; color: #ffffff;">WhatsApp</a>
+<a class="btn primary" href="https://saweria.co/Sompilstv ">Yang mau nyawer boleh lah</a>
+</div></div></div>
+<section id="koleksi"><button class="filter active" data-filter="Semua">Semua</button><button class="filter" data-filter="BUSSID">BUSSID</button><button class="filter" data-filter="TRUCKSID">TRUCKSID</button></div><div id="cards" class="grid"></div></div></section>
+<section id="tentang"><div class="wrap"><div class="kicker">Tentang channel</div><h2>SOMPILS TV</h2><p class="muted">Website koleksi kodename BUSSID dan TRUCKSID.</p></div></section></main><footer><div class="wrap foot"><span>© <span id="year"></span> SOMPILS TV </span><span>Komunitas BUSSID & TRUCKSID</span></div></footer>
+<script>
+const defaults=[{id:"bussid-lampu",title:"Kodename Lampu BUSSID",category:"BUSSID",desc:"Contoh konten kodename lampu. Edit melalui halaman admin.",details:"Detail konten dan petunjuk pemasangan.",image:"",downloads:[],youtube:""},{id:"bussid-klakson",title:"Kodename Klakson BUSSID",category:"BUSSID",desc:"Contoh konten kodename klakson.",details:"Detail konten dan petunjuk pemasangan.",image:"",downloads:[],youtube:""},{id:"trucksid-interior",title:"Kodename Interior TRUCKSID",category:"TRUCKSID",desc:"Contoh konten kodename interior TRUCKSID.",details:"Detail konten dan petunjuk pemasangan.",image:"",downloads:[],youtube:""}];
+function getItems(){try{return JSON.parse(localStorage.getItem("sompils_items"))||defaults}catch(e){return defaults}}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let activeFilter = "Semua";
+
+function render() {
+    let keyword = document
+        .getElementById("searchInput")
+        .value.toLowerCase()
+        .trim();
+
+    let a = getItems().filter(x => {
+        let cocokKategori =
+            activeFilter === "Semua" ||
+            x.category === activeFilter;
+
+        let cocokPencarian =
+            x.title.toLowerCase().includes(keyword) ||
+            x.desc.toLowerCase().includes(keyword) ||
+            x.category.toLowerCase().includes(keyword);
+
+        return cocokKategori && cocokPencarian;
+    });
+
+    cards.innerHTML = a.length
+        ? a.map(x => `
+            <a class="card" href="detail.html?id=${encodeURIComponent(x.id)}">
+                <div class="thumb">
+                    ${x.image
+                        ? `<img src="${esc(x.image)}" alt="">`
+                        : "🚛"}
+                </div>
+                <div class="cardbody">
+                    <div class="tag">${esc(x.category)}</div>
+                    <h3>${esc(x.title)}</h3>
+                    <p>${esc(x.desc)}</p>
+                    <span class="read">Lihat detail →</span>
+                </div>
+            </a>
+        `).join("")
+        : '<div class="empty">Konten tidak ditemukan.</div>';
+}
+document.querySelectorAll(".filter").forEach(b => {
+    b.onclick = () => {
+        document.querySelectorAll(".filter")
+            .forEach(x => x.classList.remove("active"));
+
+        b.classList.add("active");
+
+        activeFilter = b.dataset.filter;
+        render();
+    };
+});
+document.getElementById("searchInput").addEventListener("input",render);
+function applySettings(){let s={};try{s=JSON.parse(localStorage.getItem("sompils_settings"))||{}}catch(e){}if(s.background)document.body.style.setProperty("--site-bg",`url("${s.background.replace(/["\\]/g,"")}")`);if(s.youtube)ytBtn.href=s.youtube;if(s.tiktok)ttBtn.href=s.tiktok}
+document.getElementById("year").textContent=new Date().getFullYear();applySettings();render();
+document
+    .getElementById("searchInput")
+    .addEventListener("input", render);
+const searchInput = document.getElementById("searchInput");
+const clearSearch = document.getElementById("clearSearch");
+
+function filterKonten() {
+  const q = searchInput.value.trim().toLowerCase();
+  // Ganti ".item" dengan class kartu/item konten di halaman Anda
+  document.querySelectorAll(".item").forEach((el) => {
+    const cocok = el.textContent.toLowerCase().includes(q);
+    el.style.display = cocok ? "" : "none";
+  });
+}
+
+searchInput.addEventListener("input", filterKonten);
+clearSearch.addEventListener("click", () => {
+  searchInput.value = "";
+  filterKonten();
+  searchInput.focus();
+});
+</script>
+</body>
+</html>
